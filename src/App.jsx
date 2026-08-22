@@ -20,15 +20,20 @@ const client = generateClient({
 
 export default function App() {
   const [userprofiles, setUserProfiles] = useState([]);
+  const [input, setInput] = useState("");
+
   const { signOut } = useAuthenticator((context) => [context.user]);
 
   const handleClick = (value) => {
     setInput((prev) => prev + value);
   };
 
+  const handleClear = () => {
+    setInput("");
+  };
+
   const handleCalculate = () => {
     try {
-      // eval procesa la cadena (ej. "5+3") de forma rápida para el prototipo
       const evalResult = eval(input);
       setInput(String(evalResult));
     } catch (error) {
